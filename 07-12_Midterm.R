@@ -25,3 +25,14 @@ hist(dat$fitness,
 hist(dat$ab_rate,
      main = "Distribution of flower abortion rate",
      xlab = "Abortion rate")
+
+par(mfrow = c(2, 2))
+hist(dat$flwsize, main = "Flower size",
+     xlab = "Flower size (mm)")
+hist(dat$FlwDate, main = "Flowering date",
+     xlab = "Days since 1 January")
+hist(dat$openflws, main = "Open flowers",
+     xlab = "Number of simultaneous open flowers")
+hist(dat$tscent, main = "Floral scent emission",
+     xlab = "Total floral scent emission")
+par(mfrow = c(1, 1))
