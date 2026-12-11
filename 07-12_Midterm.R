@@ -93,7 +93,7 @@ ggplot() +
              scales = "free_x",
              labeller = as_labeller(
                c(flwsize = "Flower size (mm)",
-                 FlwDate = "Flowering date (day of the year",
+                 FlwDate = "Flowering date (day of the year)",
                  openflws = "Number of open flowers",
                  tscent = "Floral scent emission"))) +
   facetted_pos_scales(x = list(Floral_trait == "FlwDate" ~
