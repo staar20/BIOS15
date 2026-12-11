@@ -49,6 +49,7 @@ m1 <- lm(fitness ~ flwsize + FlwDate + openflws +
            tscent + ab_rate + Pop,
          data = dat)
 summary(m1)
+
 #Diagnostic plots
 par(mfrow = c(2, 2))
 plot(m1)
@@ -60,18 +61,16 @@ m2 <- lm(log(fitness) ~ flwsize + FlwDate +
            openflws + tscent + ab_rate + Pop,
          data = dat)
 summary(m2)
+
 #Diagnostic plots
 par(mfrow = c(2, 2))
 plot(m2)
 par(mfrow = c(1, 1))
 #It adjusts better than m1
 
-#Shapiro-Wilk normality test
-shapiro.test(residuals(m2))
-#95% confidence intervals
+#Table
+summary(m2)$coefficients
 confint(m2)
-#Exponentiated coefficients
-exp(coef(m2))
 
 #Plotting
 library(ggplot2)
