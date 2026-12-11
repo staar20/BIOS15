@@ -113,5 +113,5 @@ ggplot() +
        colour = "Population") +
   theme(plot.title = element_text(hjust = 0.5))
 
-ggsave("abortion_rate_plot.png", width = 20, height = 15,
+ggsave("abortion_rate_plot.png", width = 15, height = 10,
        units = "cm", dpi = 300)
