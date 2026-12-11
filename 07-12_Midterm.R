@@ -26,6 +26,7 @@ hist(dat$ab_rate,
      main = "Distribution of flower abortion rate",
      xlab = "Abortion rate")
 
+#Distribution of floral traits
 par(mfrow = c(2, 2))
 hist(dat$flwsize, main = "Flower size",
      xlab = "Flower size (mm)")
@@ -36,3 +37,81 @@ hist(dat$openflws, main = "Open flowers",
 hist(dat$tscent, main = "Floral scent emission",
      xlab = "Total floral scent emission")
 par(mfrow = c(1, 1))
+
+#Select explanatory variables and calculate correlations
+predictors <- dat[, c("flwsize", "FlwDate",
+                            "openflws", "tscent",
+                            "ab_rate")]
+cor(predictors, method = "pearson")
+
+#Fit a multiple linear regression model
+m1 <- lm(fitness ~ flwsize + FlwDate + openflws +
+           tscent + ab_rate + Pop,
+         data = dat)
+summary(m1)
+#Diagnostic plots
+par(mfrow = c(2, 2))
+plot(m1)
+par(mfrow = c(1, 1))
+#It doesn't adjust well
+
+#Fit a linear model using log-transformed fitness
+m2 <- lm(log(fitness) ~ flwsize + FlwDate +
+           openflws + tscent + ab_rate + Pop,
+         data = dat)
+summary(m2)
+#Diagnostic plots
+par(mfrow = c(2, 2))
+plot(m2)
+par(mfrow = c(1, 1))
+#It adjusts better than m1
+
+#Shapiro-Wilk normality test
+shapiro.test(residuals(m2))
+#95% confidence intervals
+confint(m2)
+#Exponentiated coefficients
+exp(coef(m2))
+
+#Plotting
+library(ggplot2)
+library(tidyr)
+floral_data <- pivot_longer(dat,
+                            cols = c(flwsize, FlwDate, openflws, tscent),
+                            names_to = "Floral_trait",
+                            values_to = "Value")
+
+#Floral traits vs fitness plot
+ggplot() +
+  geom_point(data = floral_data,
+             mapping = aes(x = Value, y = fitness, colour = Pop),
+             alpha = 0.6) +
+  facet_wrap(~Floral_trait,
+             scales = "free_x",
+             labeller = as_labeller(
+               c(flwsize = "Flower size (mm)",
+                 FlwDate = "Flowering date",
+                 openflws = "Number of open flowers",
+                 tscent = "Floral scent emission"))) +
+  labs(title = "Relationship between floral traits and fitness",
+       x = "Floral trait value",
+       y = "Fitness",
+       colour = "Population") +
+  theme(plot.title = element_text(hjust = 0.5))
+
+ggsave("floral_traits_plot.png", width = 30, height = 15,
+       units = "cm", dpi = 300)
+
+#Abortion rate vs fitness plot
+ggplot() +
+  geom_point(data = dat,
+             mapping = aes(x = ab_rate, y = fitness, colour = Pop),
+             alpha = 0.6) +
+  labs(title = "Relationship between flower abortion rate and fitness",
+       x = "Flower abortion rate",
+       y = "Fitness",
+       colour = "Population") +
+  theme(plot.title = element_text(hjust = 0.5))
+
+ggsave("abortion_rate_plot.png", width = 20, height = 15,
+       units = "cm", dpi = 300)
