@@ -76,6 +76,9 @@ exp(coef(m2))
 #Plotting
 library(ggplot2)
 library(tidyr)
+library(ggh4x)
+
+#Create a matrix with the data we are going to use
 floral_data <- pivot_longer(dat,
                             cols = c(flwsize, FlwDate, openflws, tscent),
                             names_to = "Floral_trait",
@@ -90,14 +93,20 @@ ggplot() +
              scales = "free_x",
              labeller = as_labeller(
                c(flwsize = "Flower size (mm)",
-                 FlwDate = "Flowering date",
+                 FlwDate = "Flowering date (day of the year",
                  openflws = "Number of open flowers",
                  tscent = "Floral scent emission"))) +
+  facetted_pos_scales(x = list(Floral_trait == "FlwDate" ~
+        scale_x_continuous(breaks = scales::breaks_pretty(n = 4),
+                           labels = function(x) as.integer(x)))) +
   labs(title = "Relationship between floral traits and fitness",
        x = "Floral trait value",
        y = "Fitness",
        colour = "Population") +
-  theme(plot.title = element_text(hjust = 0.5))
+  theme(plot.title = element_text(hjust = 0.5, size = 12),
+        strip.text = element_text(size = 10),
+        axis.text = element_text(size = 8),
+        axis.title = element_text(size = 10))
 
 ggsave("floral_traits_plot.png", width = 30, height = 15,
        units = "cm", dpi = 300)
